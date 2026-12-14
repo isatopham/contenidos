@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# Web en pruebas: que no la indexe ningún buscador.
+# Cuando la web sea pública, borra este bloque y robots.txt, y quita las etiquetas noindex.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
