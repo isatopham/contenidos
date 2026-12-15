@@ -383,6 +383,13 @@
 .yts-ok:hover{box-shadow:0 0 8px rgba(255,106,26,.85),0 0 22px rgba(255,106,26,.55)}
 .yts-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#9a8f86;font-size:26px;cursor:pointer;line-height:1}
 .yts-x:hover{color:#fff}
+
+  /* Más aire en los subapartados (curiosidades, confías…) y en Préstame un servicio */
+  #root main .sub-h3{margin:72px 0 16px;}
+  #root main .sub-h3 + .fl-hint{margin:-4px 0 36px;}
+  #root main #servicios .sec-head{margin-bottom:40px;}
+  #root main #blog .sec-sub{font-size:clamp(18px,1.8vw,20px);font-weight:600;}
+  #root main #blog .sec-sub.bl-pre{margin:0 0 8px;}
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -492,6 +499,7 @@
   "v2_d": "Incluso, ya desde la imagen que proyecto en mis redes sociales, quiero darte una impresión cercana, de tú a tú e inspirar confianza para cuando necesites alguno de mis servicios.",
   "v3_t": "Transparencia",
   "v3_d": "Incluso, antes de contratar mis servicios, quiero que veas cómo trabajo. La intención es trabajar contigo de manera que sepas en todo momento en qué punto estamos del proyecto.",
+  "sv_sub": "Te lo devuelvo mejor de lo que me lo diste. Palabra de copywriter.",
   "sv_h2": "Préstame un servicio",
   "f1_t": "Copywriting",
   "f1_d": "Tengo la habilidad para convencer a tu potencial cliente de que eres su mejor opción y te compre.",
@@ -958,14 +966,14 @@
     +   '</section>'
 
     +   '<section class="section" id="servicios">'
-    +     '<div class="sec-head">'+k('sv_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('sv_h2','h2')+k('sv_sub','p','sec-sub')+'</div>'
     +     '<div class="grid-3">'
     +       [['web',1],['pen',2],['video',3]].map(function(f){ var n=f[1]; return '<div class="card"><div class="item-icon">'+ico(f[0])+'</div>'+(n===3&&content.f3_sub?'<div class="card-title">'+k('f3_t','span')+'<br>'+k('f3_sub','span')+'</div>':k('f'+n+'_t','div','card-title'))+k('f'+n+'_d','div','card-desc')+(n===3?k('f3_note','div','small-note'):'')+'<div class="card-foot"><a class="cta-btn sm" href="'+esc(url('nav4_url'))+'"><span data-k="f_btn">'+esc(content.f_btn)+'</span></a></div></div>'; }).join('')
     +     '</div>'
     +   '</section>'
 
     +   '<section class="section" id="blog">'
-    +     '<div class="sec-head">'+k('bl_pre','p','ask')+k('bl_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('bl_pre','p','sec-sub bl-pre')+k('bl_h2','h2')+'</div>'
     +     '<div class="text measure">'+paras('bl_',2)+'</div>'
     +     '<div class="btn-row">'+btn('bl_btn','blog_url')+'</div>'
     +   '</section>'

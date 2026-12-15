@@ -606,6 +606,37 @@
 .yts-ok:hover{box-shadow:0 0 8px rgba(255,106,26,.85),0 0 22px rgba(255,106,26,.55)}
 .yts-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#9a8f86;font-size:26px;cursor:pointer;line-height:1}
 .yts-x:hover{color:#fff}
+  /* Proceso: «Paso x de 6», título y descripción en un recuadro pequeño (como los niveles de conciencia) */
+  #proceso .pv-body{width:auto !important;max-width:540px !important;box-sizing:border-box;padding:18px 26px 20px;background:#1a1414;border:1px solid #5c0b1a;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 30px rgba(158,31,53,.22);gap:4px !important;}
+  #proceso .pv-card{align-items:flex-start !important;}
+  #proceso .pv-t{font-size:20px !important;}
+  #proceso .pv-d{font-size:14.5px !important;line-height:1.6 !important;color:#e2dbd2 !important;}
+  /* Proceso: aviso a lo ancho al final de la sección */
+  #proceso .cyc-note{display:block;width:100%;box-sizing:border-box;margin:28px 0 0 !important;padding:16px 22px;text-align:left !important;font-size:14px !important;line-height:1.6 !important;color:#e2dbd2 !important;background:rgba(255,106,26,.07);border:1px solid rgba(255,106,26,.35);border-left:3px solid var(--naranja);border-radius:10px;}
+  /* Proceso: el recuadro se queda fijo (mismo tamaño) y solo cambia el texto */
+  #proceso .pv-body{width:540px !important;max-width:100% !important;min-height:calc(var(--pv-h,8px) - 8px);justify-content:center;animation:none !important;}
+  #proceso .pv-body > *{animation:pvIn .35s ease;}
+  @media (prefers-reduced-motion:reduce){#proceso .pv-body > *{animation:none;}}
+
+  /* Beneficios: al seleccionar una tarjeta, las demás se apagan y la descripción sale al lado */
+  html body #root #amplificar .ben-card{transition:opacity .25s ease,border-color .2s,box-shadow .2s !important;}
+  html body #root #amplificar .ben-grid:has(.ben-card:hover) .ben-card:not(:hover), html body #root #amplificar .ben-grid:has(.ben-card:focus-within) .ben-card:not(:focus-within):not(:hover){opacity:.28;}
+  html body #root #amplificar .ben-grid .ben-card .ben-pop{top:50% !important;bottom:auto !important;left:calc(100% + 14px) !important;right:auto !important;transform:translate(6px,-50%) !important;width:min(300px,calc(100% + 40px)) !important;}
+  html body #root #amplificar .ben-grid .ben-card .ben-pop::before{top:50% !important;left:-7px !important;right:auto !important;transform:translateY(-50%) rotate(-45deg) !important;}
+  html body #root #amplificar .ben-grid .ben-card:hover .ben-pop, html body #root #amplificar .ben-grid .ben-card:focus-within .ben-pop{transform:translate(0,-50%) !important;}
+  @media (min-width:901px){
+    html body #root #amplificar .ben-grid .ben-card:is(:nth-child(4n+3),:nth-child(4n)) .ben-pop{left:auto !important;right:calc(100% + 14px) !important;transform:translate(-6px,-50%) !important;}
+    html body #root #amplificar .ben-grid .ben-card:is(:nth-child(4n+3),:nth-child(4n)) .ben-pop::before{left:auto !important;right:-7px !important;transform:translateY(-50%) rotate(135deg) !important;}
+    html body #root #amplificar .ben-grid .ben-card:is(:nth-child(4n+3),:nth-child(4n)):hover .ben-pop, html body #root #amplificar .ben-grid .ben-card:is(:nth-child(4n+3),:nth-child(4n)):focus-within .ben-pop{transform:translate(0,-50%) !important;}
+  }
+  @media (max-width:900px){
+    html body #root #amplificar .ben-grid .ben-card .ben-pop{width:calc(100% - 4px) !important;}
+    html body #root #amplificar .ben-grid .ben-card:nth-child(even) .ben-pop{left:auto !important;right:calc(100% + 14px) !important;transform:translate(-6px,-50%) !important;}
+    html body #root #amplificar .ben-grid .ben-card:nth-child(even) .ben-pop::before{left:auto !important;right:-7px !important;transform:translateY(-50%) rotate(135deg) !important;}
+    html body #root #amplificar .ben-grid .ben-card:nth-child(even):hover .ben-pop, html body #root #amplificar .ben-grid .ben-card:nth-child(even):focus-within .ben-pop{transform:translate(0,-50%) !important;}
+  }
+  @media (min-width:901px){ html body #root #amplificar .ben-grid .ben-card .ben-pop{width:calc(200% + 20px) !important;max-width:520px !important;} }
+  @media (max-width:900px){ html body #root #amplificar .ben-grid .ben-card .ben-pop .card-desc{font-size:13px !important;line-height:1.5 !important;} html body #root #amplificar .ben-grid .ben-card .ben-pop{padding:14px !important;} }
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -839,14 +870,14 @@
   "st2_t": "Reunión",
   "st2_d": "Agendas un día para reunirnos y te resolveré todas las dudas que tengas para concretar los detalles de la propuesta.",
   "st3_t": "Investigación",
-  "st3_d": "Esta fase es la más importante de todas y necesito que estés disponible para resolverme todas las dudas que me puedan surgir. Nadie mejor que tú conoce tu negocio y yo, la información no la tengo en mi cabeza. Cuánta más información consiga tener y más fácil me lo pongas, mejores serán tus resultados.",
+  "st3_d": "Investigo tu negocio, a tu cliente y a tu competencia. Es la fase más importante de todas y, por eso, necesito que estés disponible.",
   "st4_t": "Redacción",
-  "st4_d": "Aquí ya te puedes despreocupar porque es cuando me toca darle a la tecla. Me toca organizar todos esos datos que hayamos recopilado en la fase anterior y ya me puedo despedir de ti por unos días. ¡A... darle al coco!",
+  "st4_d": "Con todo lo que hemos recopilado, escribo, creo o produzco lo que necesita tu negocio.",
   "st5_t": "Corrección",
-  "st5_d": "Aquí busco tu feedback: ¿lo ves bien? ¿Necesitas algún cambio? ¿Esto no encaja con tu forma de hablar? Te enviaré los textos junto a un vídeo en el que explico el porqué de cada decisión que haya tomado. Recibo tu feedback y reviso los cambios.",
+  "st5_d": "Te enseño el trabajo y te explico el porqué de cada decisión. Aquí busco tu feedback: ¿lo ves bien? ¿Necesitas algún cambio?",
   "st6_t": "Entrega",
-  "cyc_note": "Si decides seguir conmigo, no volvemos a empezar desde el formulario: la investigación ya está hecha y nunca se detiene, así que cada entrega alimenta la siguiente.",
-  "st6_d": "¡Y... listo! Si todo está en orden y me das el visto bueno, ¡tus servicios ya están preparados para publicar!",
+  "cyc_note": "Si una vez que me has contratado el servicio, decides continuar. Esta primera fase de investigar, ya estaría hecha y el proceso será más rápido.",
+  "st6_d": "Reviso los cambios y te lo entrego todo listo para publicar. Lo que te entrego es tuyo.",
   "r_h2": "¿Me quieres decir algo?",
   "r_1": "Si tienes alguna duda, sugerencia o te quieres pasar a saludar, déjame tu comentario en el formulario que te comparto a continuación. Te responderé en un plazo de hasta 48 horas laborales.",
   "r_ask": "¿Nos tomamos un café y me lo cuentas?",
@@ -885,6 +916,9 @@
   "nlp_btn": "¡Me apunto!",
   "nlp_ok": "¡Ya casi estás dentro!\nRevisa tu bandeja de entrada para confirmar.",
   "nlp_fine": "Siempre te puedes dar de baja, sin preguntas.Abajo del todo, en cada correo.",
+  "about_sub": "Spoiler: una persona con demasiadas pestañas abiertas y un café que ya se ha quedado frío.",
+  "seen_sub": "Si te suena mi cara, te aseguro que no es por ningún cartel de «Se busca».",
+  "o_sub2": "Prometo no soltarte el rollo como en una cena familiar.",
   "soc_h2": "¿Aún no me sigues en redes sociales?",
   "soc_t": "NO replico contenidos en ninguna de mis redes sociales. En cada canal de comunicación, te estoy ofreciendo más contenido de valor.",
   "soc_li": "LinkedIn",
@@ -1258,11 +1292,11 @@
     +   '<section class="section" id="solucion">'
     +     '<div class="about">'
     +       (/^data:image\/|^https:\/\//.test(String(content.about_img||'')) ? '<img class="about-img" src="'+esc(content.about_img)+'" alt="'+esc(content.about_photo)+'">' : ph('about_photo','portrait'))
-    +       '<div><div class="sec-head">'+k('about_h2','h2')+'</div><div class="text">'+k('about_1','p')+k('about_2','p')+(content.about_2b?k('about_2b','p'):'')+k('about_3','p')+k('about_4','p')+'</div><div class="btn-row">'+btn('about_btn','nav2_url')+'</div></div>'
+    +       '<div><div class="sec-head">'+k('about_h2','h2')+k('about_sub','p','sec-sub')+'</div><div class="text">'+k('about_1','p')+k('about_2','p')+(content.about_2b?k('about_2b','p'):'')+k('about_3','p')+k('about_4','p')+'</div><div class="btn-row">'+btn('about_btn','nav2_url')+'</div></div>'
     +     '</div>'
     +   '</section>'
     +   '<section class="section" id="testimonios">'
-    +     '<div class="sec-head">'+k('seen_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('seen_h2','h2')+k('seen_sub','p','sec-sub')+'</div>'
     +     '<div class="logos">'+[1,2].map(function(n){
               var u=url('logo'+n+'_url'), ok=u!=='#', img=String(content['logo'+n+'_img']||'').trim();
               var inner=/^https:\/\//.test(img) ? '<img src="'+esc(img)+'" alt="'+esc(content['logo'+n])+'">' : k('logo'+n,'span');
@@ -1275,14 +1309,13 @@
 
     /* O · Oferta */
     +   '<section class="section" id="oferta">'
-    +     '<div class="sec-head">'+k('o_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('o_h2','h2')+k('o_sub2','p','sec-sub')+'</div>'
     +     '<div class="grid-3">'
     +       SVC.map(function(ic,i){ var n=SVC_N[i]; return '<div class="card"><div class="item-icon">'+ico(ic)+'</div>'+k('svc'+n+'_t','div','card-title')+k('svc'+n+'_d','div','card-desc')+'<div class="card-foot"><a class="cta-btn sm" href="'+esc(url(SVC_LINK[i]))+'"><span data-k="svc_btn">'+esc(content.svc_btn)+'</span></a></div></div>'; }).join('')
     +     '</div>'
     +   '</section>'
     +   '<section class="section" id="proceso">'
-    +     '<div class="sec-head">'+k('how_h2','h2')+'</div>'
-    +     k('pv_hint','p','pv-hint')
+    +     '<div class="sec-head">'+k('how_h2','h2')+k('pv_hint','p','sec-sub')+'</div>'
     +     pvMarkup()
     +     '<ol class="cyc-list">'+STEP.map(function(ic,i){ var n=i+1; return '<li><span class="cyc-li-ic">'+ico(ic)+'</span><span class="step-n">Paso '+n+'</span>'+k('st'+n+'_t','div','card-title')+k('st'+n+'_d','div','card-desc')+'</li>'; }).join('')+'</ol>'
     +     k('cyc_note','p','cyc-note')
