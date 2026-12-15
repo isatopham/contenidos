@@ -455,6 +455,12 @@
   #oferta .offer .card.featured{border:2px solid var(--amarillo);box-shadow:0 0 0 6px rgba(255,198,41,.12);transform:translateY(-10px);}
   #root main .of-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amarillo);color:var(--on-amarillo,#0f0f0f);font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;padding:6px 14px;border-radius:999px;white-space:nowrap;}
   @media (max-width:900px){ #oferta .offer{grid-template-columns:1fr;gap:28px;} #oferta .offer .card.featured{transform:none;} }
+
+  /* Frase naranja bajo cada título (como en Sobre mí) */
+  #root main .sec-head .sec-sub{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(18px,1.8vw,20px);line-height:1.35;color:var(--naranja);margin-top:12px;}
+
+  #oferta .offer .card .card-foot{padding-top:16px;}
+  #oferta .offer .card .price{margin-top:auto;}
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -498,6 +504,10 @@
   "sit3_t": "No sabes qué decir de tu negocio",
   "sit3_d": "Te cuesta explicar qué te hace diferente y acabas diciendo lo mismo que tu competencia.",
   "sit_note": "Si te identificas con alguna situación, este servicio es para ti",
+  "v_sub": "Tres reglas que no me salto ni un lunes por la mañana.",
+  "sv_sub": "Prometo no soltarte el rollo como en una cena familiar.",
+  "tst_sub": "Pocas, pero sinceras. Y no les he pagado nada, lo juro.",
+  "seen_sub": "Si te suena mi cara, te aseguro que no es por ningún cartel de «Se busca».",
   "sv_h2": "¿Te hablo de mis servicios?",
   "sm1_t": "Copywriting",
   "sm1_d": "Tengo la habilidad para convencer a tu potencial cliente de que eres su mejor opción y te compre.",
@@ -534,6 +544,13 @@
   "of3_d": "Nos comprometemos durante tres meses para trabajar tu estrategia con calma, medir resultados y ajustar sobre la marcha. Es la opción con mejor precio por mes.",
   "of3_p": "Desde [PRECIO] € + IVA al trimestre",
   "of_badge": "El más recomendado",
+  "o_sub2": "Aquí no hay letra pequeña ni vendedores de enciclopedias.",
+  "of1_btn": "CONTRATAR",
+  "of1_url": "#respuesta",
+  "of2_btn": "CONTRATAR",
+  "of2_url": "#respuesta",
+  "of3_btn": "CONTRATAR",
+  "of3_url": "#respuesta",
   "o_note": "Trabajo con un máximo de 5 negocios a la vez para dar a cada uno la atención que merece. Si no tengo hueco, te lo digo con claridad y te apunto en mi lista de espera.",
   "st5_t": "Corrección",
   "st5_d": "Te enseño el trabajo y te explico el porqué de cada decisión. Aquí busco tu feedback: ¿lo ves bien? ¿Necesitas algún cambio?",
@@ -732,7 +749,7 @@
     +     '</div>'
     +   '</section>'
     +   '<section class="section" id="vistos">'
-    +     '<div class="sec-head">'+k('seen_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('seen_h2','h2')+k('seen_sub','p','sec-sub')+'</div>'
     +     '<div class="logos">'+[1,2].map(function(n){
               var u=url('logo'+n+'_url'), ok=u!=='#', img=String(content['logo'+n+'_img']||'').trim();
               var inner=/^https:\/\//.test(img) ? '<img src="'+esc(img)+'" alt="'+esc(content['logo'+n])+'">' : k('logo'+n,'span');
@@ -741,18 +758,17 @@
     +     k('seen_note','p','logos-note')
     +   '</section>'
     +   '<section class="section" id="proceso">'
-    +     '<div class="sec-head">'+k('how_h2','h2')+'</div>'
-    +     k('pv_hint','p','pv-hint')
+    +     '<div class="sec-head">'+k('how_h2','h2')+k('pv_hint','p','sec-sub')+'</div>'
     +     pvMarkup()
     +     '<ol class="cyc-list">'+STEP.map(function(ic,i){ var n=i+1; return '<li><span class="cyc-li-ic">'+ico(ic)+'</span><span class="step-n">Paso '+n+'</span>'+k('st'+n+'_t','div','card-title')+k('st'+n+'_d','div','card-desc')+'</li>'; }).join('')+'</ol>'
     +     k('cyc_note','p','cyc-note')
     +   '</section>'
     /* O · Oferta */
     +   '<section class="section" id="oferta">'
-    +     '<div class="sec-head">'+k('o_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('o_h2','h2')+k('o_sub2','p','sec-sub')+'</div>'
     +     '<div class="text measure" style="margin-bottom:28px">'+k('o_sub','p')+'</div>'
     +     '<div class="offer">'
-    +       [1,2,3].map(function(n){ return '<div class="card'+(n===3?' featured':'')+'">'+(n===3?k('of_badge','span','of-badge'):'')+k('of'+n+'_t','h3')+k('of'+n+'_d','div','card-desc')+k('of'+n+'_p','div','price')+'</div>'; }).join('')
+    +       [1,2,3].map(function(n){ return '<div class="card'+(n===3?' featured':'')+'">'+(n===3?k('of_badge','span','of-badge'):'')+k('of'+n+'_t','h3')+k('of'+n+'_d','div','card-desc')+k('of'+n+'_p','div','price')+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
     +     '</div>'
     +     k('o_note','p','note')
     +   '</section>'
@@ -804,19 +820,19 @@
     +     '<div class="sit-grid">'+[['eye',1],['clock',2],['msg',3]].map(function(t){ return '<div class="sit"><div class="c-dot">'+ico(t[0],24)+'</div>'+k('sit'+t[1]+'_t','div','sit-t')+k('sit'+t[1]+'_d','p','sit-d')+'</div>'; }).join('')+'</div>'
     +   '</section>'
     +   '<section class="section" id="valores">'
-    +     '<div class="sec-head">'+k('v_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('v_h2','h2')+k('v_sub','p','sec-sub')+'</div>'
     +     '<div class="grid-3">'
     +       [['eye',1],['star',2],['shield',3]].map(function(v){ return '<div class="card"><div class="item-icon yellow">'+ico(v[0])+'</div>'+k('v'+v[1]+'_t','div','card-title')+k('v'+v[1]+'_d','div','card-desc')+'</div>'; }).join('')
     +     '</div>'
     +   '</section>'
     +   '<section class="section" id="servicios">'
-    +     '<div class="sec-head">'+k('sv_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('sv_h2','h2')+k('sv_sub','p','sec-sub')+'</div>'
     +     '<div class="grid-3">'
     +       [1,2,4].map(function(n){ return '<div class="card"><div class="item-icon">'+ico(ICS[n-1])+'</div>'+k('sm'+n+'_t','div','card-title')+k('sm'+n+'_d','div','card-desc')+'<div class="card-foot"><a class="cta-btn sm" href="'+esc(url('sm'+n+'_url'))+'"><span data-k="sv_btn">'+esc(content.sv_btn)+'</span></a></div></div>'; }).join('')
     +     '</div>'
     +   '</section>'
     +   '<section class="section" id="testimonios">'
-    +     '<div class="sec-head">'+k('tst_h2','h2')+'</div>'
+    +     '<div class="sec-head">'+k('tst_h2','h2')+k('tst_sub','p','sec-sub')+'</div>'
     +     '<div class="grid-2">'
     +       [1,2].map(function(n){ return '<div class="card">'+k('tst'+n,'p','quote')+k('tst'+n+'_who','div','quote-who')+'</div>'; }).join('')
     +     '</div>'
