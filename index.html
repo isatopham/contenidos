@@ -546,6 +546,32 @@
   @media (min-width:761px){html body #root main .hero.has-bg div:has(> .hero-sub){transform:translateY(-50px);}}
   /* Botones centrados respecto al titular y más abajo (ordenador) */
   @media (min-width:761px){html body #root main .hero.has-bg .hero-ctas{margin-left:0 !important;margin-right:0 !important;justify-content:center !important;transform:translateY(64px) !important;}}
+  /* Beneficios: solo icono y título, 4 columnas x 2 filas */
+  html body #root #amplificar .ben-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:20px !important;}
+  html body #root #amplificar .ben-card{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;gap:14px !important;padding:28px 20px !important;justify-content:flex-start !important;}
+  html body #root #amplificar .ben-card .item-icon{margin:0 !important;}
+  html body #root #amplificar .ben-card .card-title{margin:0 !important;}
+  @media (max-width:900px){html body #root #amplificar .ben-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+  /* Beneficios: la descripción aparece en una ventana al pasar el ratón (o al tocar en móvil) */
+  html body #root #amplificar .ben-card{position:relative !important;cursor:default;overflow:visible !important;transition:border-color .2s, box-shadow .2s;}
+  html body #root #amplificar .ben-card:hover, html body #root #amplificar .ben-card:focus-within{border-color:rgba(255,198,41,.55) !important;box-shadow:0 0 0 1px rgba(255,198,41,.25), 0 0 24px rgba(255,198,41,.12);outline:none;z-index:30;}
+  html body #root #amplificar .ben-pop{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);width:320px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 20px;background:#1a1414;border:1px solid #5c0b1a;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6), 0 0 30px rgba(158,31,53,.25);text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s, transform .2s, visibility .2s;z-index:40;}
+  html body #root #amplificar .ben-pop::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;background:#1a1414;border-left:1px solid #5c0b1a;border-top:1px solid #5c0b1a;transform:translateX(-50%) rotate(45deg);}
+  html body #root #amplificar .ben-card:hover .ben-pop, html body #root #amplificar .ben-card:focus-within .ben-pop{opacity:1;visibility:visible;transform:translate(-50%,0);}
+  html body #root #amplificar .ben-pop .card-desc{margin:0 !important;font-size:14.5px !important;line-height:1.6 !important;color:#e2dbd2 !important;}
+  @media (min-width:901px){
+    html body #root #amplificar .ben-card:nth-child(4n+1) .ben-pop{left:0;transform:translate(0,6px);} html body #root #amplificar .ben-card:nth-child(4n+1) .ben-pop::before{left:40px;}
+    html body #root #amplificar .ben-card:nth-child(4n+1):hover .ben-pop, html body #root #amplificar .ben-card:nth-child(4n+1):focus-within .ben-pop{transform:translate(0,0);}
+    html body #root #amplificar .ben-card:nth-child(4n) .ben-pop{left:auto;right:0;transform:translate(0,6px);} html body #root #amplificar .ben-card:nth-child(4n) .ben-pop::before{left:auto;right:34px;transform:rotate(45deg);}
+    html body #root #amplificar .ben-card:nth-child(4n):hover .ben-pop, html body #root #amplificar .ben-card:nth-child(4n):focus-within .ben-pop{transform:translate(0,0);}
+  }
+  @media (max-width:900px){
+    html body #root #amplificar .ben-pop{width:min(320px,calc(200% + 20px));}
+    html body #root #amplificar .ben-card:nth-child(odd) .ben-pop{left:0;transform:translate(0,6px);} html body #root #amplificar .ben-card:nth-child(odd) .ben-pop::before{left:40px;}
+    html body #root #amplificar .ben-card:nth-child(odd):hover .ben-pop, html body #root #amplificar .ben-card:nth-child(odd):focus-within .ben-pop{transform:translate(0,0);}
+    html body #root #amplificar .ben-card:nth-child(even) .ben-pop{left:auto;right:0;transform:translate(0,6px);} html body #root #amplificar .ben-card:nth-child(even) .ben-pop::before{left:auto;right:34px;transform:rotate(45deg);}
+    html body #root #amplificar .ben-card:nth-child(even):hover .ben-pop, html body #root #amplificar .ben-card:nth-child(even):focus-within .ben-pop{transform:translate(0,0);}
+  }
   /* Descripción en una sola línea, del mismo ancho que el titular (ordenador) */
   @media (min-width:761px){html body #root main .hero.has-bg .hero-sub, html body #root main .hero.has-bg .hero-sub *{white-space:nowrap !important;text-wrap:nowrap !important;}html body #root main .hero.has-bg .hero-sub{font-size:clamp(9px,1.248vw,14.3px) !important;line-height:1.5 !important;width:max-content !important;}}
   #root main .hero.has-bg .cta-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;height:40px !important;min-height:0 !important;padding:0 16px !important;font-family:'Poppins',system-ui,sans-serif !important;font-size:14px !important;font-weight:600 !important;line-height:1 !important;letter-spacing:normal !important;text-transform:none !important;white-space:nowrap !important;max-width:none !important;border-radius:999px !important;background:var(--naranja) !important;color:#111 !important;border:1px solid var(--naranja) !important;box-shadow:none;transition:box-shadow .25s ease,background .25s ease !important;}
@@ -1208,8 +1234,8 @@
     /* A · Amplificar: lo que puedo hacer por tu negocio */
     +   '<section class="section" id="amplificar">'
     +     '<div class="sec-head">'+k('t_h2','h2')+k('t_sub','p','sec-sub')+'</div>'
-    +     '<div class="grid-2">'
-    +       BEN.map(function(ic,i){ var n=i+1; return '<div class="card"><div class="item-icon yellow">'+ico(ic)+'</div>'+k('b'+n+'_t','div','card-title')+k('b'+n+'_d','div','card-desc')+'</div>'; }).join('')
+    +     '<div class="grid-2 ben-grid">'
+    +       BEN.map(function(ic,i){ var n=i+1; return '<div class="card ben-card" tabindex="0"><div class="item-icon yellow">'+ico(ic)+'</div>'+k('b'+n+'_t','div','card-title')+'<div class="ben-pop" role="tooltip">'+k('b'+n+'_d','div','card-desc')+'</div></div>'; }).join('')
     +     '</div>'
     +   '</section>'
 
