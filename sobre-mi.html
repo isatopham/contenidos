@@ -945,21 +945,21 @@
     +       '<div class="who-copy"><div class="sec-head">'+k('who_h2','h2')+k('who_sub','p','sec-sub')+'</div><div class="text">'+paras('who_',5)+'</div></div>'
     +       (content.who_img?'<img class="who-img" src="'+content.who_img+'" alt="Isabel Topham Núñez" loading="lazy">':'')
     +     '</div>'
-    +     '<div class="tl-wrap">'+k('tl_h3','h3','sub-h3')+k('fl_hint','p','fl-hint')
+    +     '<div class="tl-wrap">'+k('tl_h3','h2','sub-h3')+k('fl_hint','p','fl-hint')
     +       flMarkup()
     +       '<button type="button" class="fl-all fl-back" style="display:none;margin:0 0 8px">'+esc(content.fl_less)+'</button>'
     +       '<div class="tl-full" hidden><div class="tl"><svg class="tl-svg" aria-hidden="true"><path class="tl-path" d=""/></svg>'
     +       Array.apply(null,Array(18)).map(function(_,i){ var n=i+1; return '<div class="tl-item '+(i%2?'r':'l')+'"><span class="tl-dot"></span><div class="tl-body">'+k('tl'+n+'_y','div','tl-y')+tlText('tl'+n+'_d')+'</div></div>'; }).join('')
     +       '<svg class="tl-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 L22 3 L15 21 L11 13 Z"/><path d="M11 13 L22 3"/></svg>'
     +     '</div></div></div>'
-    +     '<div class="curios" id="curiosidades">'+k('c_h2','h3','sub-h3')+k('c_l','p','fl-hint')
+    +     '<div class="curios" id="curiosidades">'+k('c_h2','h2','sub-h3')+k('c_l','p','fl-hint')
     +       '<div class="grid-2">'
     +         FACT_IC.map(function(ic,i){ return '<div class="fact"><div class="item-icon yellow">'+ico(ic)+'</div>'+k('c'+(i+1),'div','card-desc')+'</div>'; }).join('')
     +       '</div>'
     +     '</div>'
-    +     k('pl_h3','h3','sub-h3')+k('pl_l','p','fl-hint')
+    +     k('pl_h3','h2','sub-h3')+k('pl_l','p','fl-hint')
     +     '<div class="grid-3 pillars">'+[['bulb',1],['chess',2],['think',3]].map(function(p){ return '<div class="card"><div class="item-icon">'+ico(p[0])+'</div>'+k('pl'+p[1]+'_t','div','card-title')+k('pl'+p[1]+'_d','div','card-desc')+'</div>'; }).join('')+'</div>'
-    +     k('val_h3','h3','sub-h3')+k('val_l','p','fl-hint')
+    +     k('val_h3','h2','sub-h3')+k('val_l','p','fl-hint')
     +     '<div class="grid-3">'
     +       [['eye',1],['star',2],['users',3]].map(function(v){ return '<div class="card"><div class="item-icon yellow">'+ico(v[0])+'</div>'+k('v'+v[1]+'_t','div','card-title')+k('v'+v[1]+'_d','div','card-desc')+'</div>'; }).join('')
     +     '</div>'
