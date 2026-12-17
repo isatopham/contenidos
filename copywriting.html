@@ -599,8 +599,12 @@
 #oferta .pl > li.pl-main{padding-left:0;}
 #oferta .pl > li.pl-sub2{padding-left:14px;}
 #oferta .price[data-k="of2_p"]{text-align:right;}
-#oferta .card.featured{position:relative;overflow:hidden;}
-#oferta .of-ribbon{position:absolute;top:22px;right:-44px;width:170px;transform:rotate(45deg);background:var(--amarillo);color:#0f0f0f;font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;text-align:center;padding:6px 0;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;z-index:2;}
+#oferta .card.featured{position:relative;overflow:visible;}
+#oferta .of-rib{position:absolute;top:-9px;right:-9px;width:116px;height:116px;overflow:hidden;pointer-events:none;z-index:3;}
+#oferta .of-rib::before,#oferta .of-rib::after{content:"";position:absolute;z-index:-1;border:5px solid #8a6400;border-top-color:transparent;border-right-color:transparent;}
+#oferta .of-rib::before{top:0;left:0;}
+#oferta .of-rib::after{bottom:0;right:0;}
+#oferta .of-ribbon{position:absolute;display:block;width:180px;top:26px;left:-14px;transform:rotate(45deg);background:linear-gradient(180deg,#ffe07a 0%,#ffc629 45%,#e2a300 100%);color:#1a1200;font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;text-align:center;padding:7px 0;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:0 6px 12px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.2);}
 #oferta .card.featured h3{padding-right:56px;}
 </style>
 <div id="root"></div>
@@ -958,7 +962,7 @@
     +     '<div class="sec-head">'+k('o_h2','h2')+'</div>'
     +     '<div class="text measure" style="margin-bottom:28px">'+k('o_sub','p')+'</div>'
     +     '<div class="offer">'
-    +       [1,2,3].map(function(n){ var pl = n===1 ? priceList('of1_d') : (n===2 ? planList('of2_d') : planList('of3_d',null,null,true)); var rawKey = 'of'+n+'_d'; return '<div class="card'+(n===3?' featured':'')+'">'+(n===3?'<span class="of-ribbon">PREMIUM</span>':'')+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+((pl && n!==2) ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
+    +       [1,2,3].map(function(n){ var pl = n===1 ? priceList('of1_d') : (n===2 ? planList('of2_d') : planList('of3_d',null,null,true)); var rawKey = 'of'+n+'_d'; return '<div class="card'+(n===3?' featured':'')+'">'+(n===3?'<div class="of-rib"><span class="of-ribbon">PREMIUM</span></div>':'')+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+((pl && n!==2) ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
     +     '</div>'
     +     k('o_note','p','note')
     +   '</section>'
