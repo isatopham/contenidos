@@ -922,13 +922,6 @@
     +     '<div class="grid-3 pillars">'+[['bulb',1],['chess',2],['think',3]].map(function(p){ return '<div class="card"><div class="item-icon">'+ico(p[0])+'</div>'+k('pl'+p[1]+'_t','div','card-title')+k('pl'+p[1]+'_d','div','card-desc')+'</div>'; }).join('')+'</div>'
     +   '</section>'
 
-    +   '<section class="section" id="que-puedo-hacer">'
-    +     '<div class="sec-head">'+k('q_h2','h2')+k('q_sub','p','sec-sub')+'</div>'
-    +     '<div class="jump">'
-    +       [['user','#quien'],['pen','#servicios'],['book','#blog'],['gift','#']].map(function(j,i){ return '<a class="pill'+(j[1]==='#'?' nl-trigger':'')+'" href="'+j[1]+'">'+ico(j[0],18)+'<span data-k="j'+(i+1)+'">'+esc(content['j'+(i+1)])+'</span></a>'; }).join('')
-    +     '</div>'
-    +   '</section>'
-
     +   '<section class="section" id="quien">'
     +     '<div class="who'+(content.who_img?' has-img':'')+'">'
     +       '<div class="who-copy"><div class="sec-head">'+k('who_h2','h2')+k('who_sub','p','sec-sub')+'</div><div class="text">'+paras('who_',5)+'</div></div>'
