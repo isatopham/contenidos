@@ -397,6 +397,7 @@
 .tl-yr{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--muted);margin:2px 0 8px;}
 @media (max-width:700px){.tl .tl-svg,.tl .tl-plane{display:none;}.tl::before{content:'';position:absolute;left:12px;top:56px;bottom:110px;border-left:1.6px dashed #4a443d;}}
 #root main #rincon > .sub-h3:first-child{margin-top:0;}
+#root main .tl-wrap{margin-top:56px;}
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -933,7 +934,7 @@
     +       '<div class="who-copy"><div class="sec-head">'+k('who_h2','h2')+k('who_sub','p','sec-sub')+'</div><div class="text">'+paras('who_',5)+'</div></div>'
     +       (content.who_img?'<img class="who-img" src="'+content.who_img+'" alt="Isabel Topham Núñez" loading="lazy">':'')
     +     '</div>'
-    +     '<div class="tl-wrap">'+k('tl_h3','h2','sub-h3')
+    +     '<div class="tl-wrap">'
     +       '<div class="tl-full"><div class="tl"><svg class="tl-svg" aria-hidden="true"><path class="tl-path" d=""/></svg>'
     +       Array.apply(null,Array(FL_N)).map(function(_,i){ var n=i+1; return '<div class="tl-item '+(i%2?'r':'l')+'"><span class="tl-dot"></span><div class="tl-body">'+k('tl'+n+'_t','div','tl-y')+k('tl'+n+'_y','div','tl-yr')+tlText('tl'+n+'_d')+'</div></div>'; }).join('')
     +       '<svg class="tl-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 L22 3 L15 21 L11 13 Z"/><path d="M11 13 L22 3"/></svg>'
