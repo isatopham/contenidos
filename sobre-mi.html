@@ -396,6 +396,7 @@
 .fl-dot:nth-last-child(2) span{left:auto;right:4px;transform:none;}
 .tl-yr{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--muted);margin:2px 0 8px;}
 @media (max-width:700px){.tl .tl-svg,.tl .tl-plane{display:none;}.tl::before{content:'';position:absolute;left:12px;top:56px;bottom:110px;border-left:1.6px dashed #4a443d;}}
+#root main #rincon > .sub-h3:first-child{margin-top:0;}
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -922,6 +923,11 @@
     +     '</div>'
     +   '</section>'
 
+    +   '<section class="section" id="rincon">'
+    +     k('pl_h3','h2','sub-h3')+k('pl_l','p','fl-hint')
+    +     '<div class="grid-3 pillars">'+[['bulb',1],['chess',2],['think',3]].map(function(p){ return '<div class="card"><div class="item-icon">'+ico(p[0])+'</div>'+k('pl'+p[1]+'_t','div','card-title')+k('pl'+p[1]+'_d','div','card-desc')+'</div>'; }).join('')+'</div>'
+    +   '</section>'
+
     +   '<section class="section" id="quien">'
     +     '<div class="who'+(content.who_img?' has-img':'')+'">'
     +       '<div class="who-copy"><div class="sec-head">'+k('who_h2','h2')+k('who_sub','p','sec-sub')+'</div><div class="text">'+paras('who_',5)+'</div></div>'
@@ -937,8 +943,6 @@
     +         FACT_IC.map(function(ic,i){ return '<div class="fact"><div class="item-icon yellow">'+ico(ic)+'</div>'+k('c'+(i+1),'div','card-desc')+'</div>'; }).join('')
     +       '</div>'
     +     '</div>'
-    +     k('pl_h3','h2','sub-h3')+k('pl_l','p','fl-hint')
-    +     '<div class="grid-3 pillars">'+[['bulb',1],['chess',2],['think',3]].map(function(p){ return '<div class="card"><div class="item-icon">'+ico(p[0])+'</div>'+k('pl'+p[1]+'_t','div','card-title')+k('pl'+p[1]+'_d','div','card-desc')+'</div>'; }).join('')+'</div>'
     +     k('val_h3','h2','sub-h3')+k('val_l','p','fl-hint')
     +     '<div class="grid-3">'
     +       [['eye',1],['star',2],['users',3]].map(function(v){ return '<div class="card"><div class="item-icon yellow">'+ico(v[0])+'</div>'+k('v'+v[1]+'_t','div','card-title')+k('v'+v[1]+'_d','div','card-desc')+'</div>'; }).join('')
