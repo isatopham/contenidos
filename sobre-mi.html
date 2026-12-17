@@ -394,6 +394,8 @@
 .fl-dot span{white-space:nowrap;}
 .fl-svg + .fl-dot span{left:4px;transform:none;}
 .fl-dot:nth-last-child(2) span{left:auto;right:4px;transform:none;}
+.tl-yr{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--muted);margin:2px 0 8px;}
+@media (max-width:700px){.tl .tl-svg,.tl .tl-plane{display:none;}.tl::before{content:'';position:absolute;left:12px;top:56px;bottom:110px;border-left:1.6px dashed #4a443d;}}
 </style>
 <div id="root"></div>
 <script type="application/json" id="content">
@@ -440,13 +442,17 @@
   "fl_hint": "Pasa el ratón por cada etapa, púlsala o arrastra el avión de papel para seguir el vuelo.",
   "fl_all": "Ver toda mi trayectoria de un vistazo",
   "fl_less": "Volver al vuelo",
-  "tl1_y": "1995–2013 · Raíces",
+  "tl1_t": "Mis raíces",
+  "tl1_y": "1995–2013",
   "tl1_d": "Nací en Badajoz. Aprendí a leer a los 4 años con Harry Potter y a los 6 empecé a jugar al ajedrez, que me llevó hasta el campeonato nacional. Una excursión al periódico HOY, la final de OT y mis primeros vlogs me descubrieron la comunicación y el mundo audiovisual.",
-  "tl2_y": "2014–2021 · Formación",
+  "tl2_t": "Formación",
+  "tl2_y": "2014–2021",
   "tl2_d": "Estudié Publicidad y RR. PP. en Segovia y allí me enamoré del copywriting y de la gestión de marcas. Formé parte del staff del 3D Wire, trabajé 3 meses con el equipo técnico de Pablo Motos, hice un máster de modelado 3D y me especialicé en copywriting con Javi Pastor.",
-  "tl3_y": "2022–2024 · Primeros pasos",
+  "tl3_t": "Primeros pasos",
+  "tl3_y": "2022–2024",
   "tl3_d": "Invertí mis pocos ahorros en lanzarme como autónoma y, publicando a diario en LinkedIn, conseguí mi primera clienta. Llevé la comunicación de los carnavales de Badajoz con Luz&Raia y preparé con Ecobody el inicio de su actividad, mientras formalizaba mi plan de negocio con el PAE y la EOI.",
-  "tl4_y": "2025–2026 · Arde por dentro",
+  "tl4_t": "Arde por dentro",
+  "tl4_y": "2025–2026",
   "tl4_d": "En el ciclo de Iluminación, Captación y Tratamiento de la Imagen trabajé en Numbe Group y creé la identidad visual de la agencia como proyecto final. Después llegaron el ecommerce, con NeoCK y Leadfluence, y el Máster de Profesorado en Marketing en la UNIR.",
   "who_h2": "¿Y tú quién eres?",
   "who_photo": "Tu foto",
@@ -921,11 +927,9 @@
     +       '<div class="who-copy"><div class="sec-head">'+k('who_h2','h2')+k('who_sub','p','sec-sub')+'</div><div class="text">'+paras('who_',5)+'</div></div>'
     +       (content.who_img?'<img class="who-img" src="'+content.who_img+'" alt="Isabel Topham Núñez" loading="lazy">':'')
     +     '</div>'
-    +     '<div class="tl-wrap">'+k('tl_h3','h2','sub-h3')+k('fl_hint','p','fl-hint')
-    +       flMarkup()
-    +       '<button type="button" class="fl-all fl-back" style="display:none;margin:0 0 8px">'+esc(content.fl_less)+'</button>'
-    +       '<div class="tl-full" hidden><div class="tl"><svg class="tl-svg" aria-hidden="true"><path class="tl-path" d=""/></svg>'
-    +       Array.apply(null,Array(FL_N)).map(function(_,i){ var n=i+1; return '<div class="tl-item '+(i%2?'r':'l')+'"><span class="tl-dot"></span><div class="tl-body">'+k('tl'+n+'_y','div','tl-y')+tlText('tl'+n+'_d')+'</div></div>'; }).join('')
+    +     '<div class="tl-wrap">'+k('tl_h3','h2','sub-h3')
+    +       '<div class="tl-full"><div class="tl"><svg class="tl-svg" aria-hidden="true"><path class="tl-path" d=""/></svg>'
+    +       Array.apply(null,Array(FL_N)).map(function(_,i){ var n=i+1; return '<div class="tl-item '+(i%2?'r':'l')+'"><span class="tl-dot"></span><div class="tl-body">'+k('tl'+n+'_t','div','tl-y')+k('tl'+n+'_y','div','tl-yr')+tlText('tl'+n+'_d')+'</div></div>'; }).join('')
     +       '<svg class="tl-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 L22 3 L15 21 L11 13 Z"/><path d="M11 13 L22 3"/></svg>'
     +     '</div></div></div>'
     +     '<div class="curios" id="curiosidades">'+k('c_h2','h2','sub-h3')+k('c_l','p','fl-hint')
