@@ -516,7 +516,7 @@
 #oferta .pl li.pl-main{padding-left:14px;}
 #oferta .pl > li.pl-main{padding-left:0;}
 #oferta .pl > li.pl-sub2{padding-left:14px;}
-#oferta .pl li.pl-note{display:block;border:1px solid rgba(255,106,26,.55);background:rgba(255,106,26,.08);border-radius:10px;padding:9px 12px;margin:4px 0 10px;font-size:13px;line-height:1.45;color:#fff;}
+#oferta .pl li.pl-note{display:block;border:1px solid rgba(255,106,26,.55);background:rgba(255,106,26,.08);border-radius:10px;padding:9px 12px;margin:12px 0 12px;font-size:13px;line-height:1.45;color:#fff;}
 #oferta .pl li.pl-note span{color:#fff;}
 </style>
 <div id="root"></div>
@@ -871,7 +871,7 @@
     +     '<div class="sec-head">'+k('o_h2','h2')+'</div>'
     +     '<div class="text measure" style="margin-bottom:28px">'+k('o_sub','p')+'</div>'
     +     '<div class="offer">'
-    +       [1,2,3].map(function(n){ var pl = n===1 ? (planList('of1_d','pl_iva','Precio Unitario (+ IVA 21 %)') || priceList('of1_d')) : (n===2 ? planList('of2_d','pl_iva_m','Precio al mes (+ IVA 21 %)') : planList('of3_d',null,null,true)); var rawKey = 'of'+n+'_d'; return '<div class="card'+(n===2?' featured':'')+'">'+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+(pl ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
+    +       [1,2,3].map(function(n){ var pl = n===1 ? (planList('of1_d','pl_iva','Precio Unitario (+ IVA 21 %)') || priceList('of1_d')) : (n===2 ? planList('of2_d','pl_iva_m','Precio al mes (+ IVA 21 %)',true) : planList('of3_d',null,null,true)); var rawKey = 'of'+n+'_d'; return '<div class="card'+(n===2?' featured':'')+'">'+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+(pl ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
     +     '</div>'
     +     k('o_note','p','note')
     +   '</section>'
