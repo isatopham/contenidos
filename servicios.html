@@ -606,14 +606,14 @@
   "pl_integral": "Página de inicio · Página sobre mí o acerca de · Página de ventas (según los servicios que ofrezcas) · Página de contacto",
   "pl_iva": "Precio Unitario (+ IVA 21 %)",
   "pl_iva_m": "Precio al mes (+ IVA 21 %)",
-  "of1_t": "SERVICIO",
+  "of1_t": "COPYWRITING",
   "of1_d": "Página de venta (o home) = 320 € + IVA Post en redes sociales = 24 € + IVA Página de contacto = 124 € + IVA Proyecto integral = 1200 € + IVA Página de registro = 180 € + IVA Lead magnet = 250 € + IVA Página sobre mí (acerca de) = 327 € + IVA Email marketing ○ Correo = 45 € + IVA ○ Secuencias = 300 € + IVA",
   "of1_p": "Presupuesto a medida",
-  "of2_t": "PLAN MENSUAL",
-  "of2_d": "Instagram = 250 € + IVA ○ Secuencias de 7-8 historias ○ 2 carruseles de imágenes ○ Un reel cada semana ○ LinkedIn = 250 € + IVA ○ 3 publicaciones semanales ○ – Texto ○ – Imagen fija ○ – Lead magnet ○ YouTube = 250 € + IVA ○ Un vídeo semanal ○ Diseño de miniatura ○ 2-3 YouTube Shorts a la semana ○ 3 publicaciones en la comunidad",
+  "of2_t": "REDACCIÓN DE CONTENIDOS",
+  "of2_d": "Artículo para blog = 150 € + IVA Manual de Identidad Verbal = 250 € + IVA Guion para vídeo = 250 € + IVA Lead magnet = 200 € + IVA",
   "of2_p": "Desde [PRECIO] € + IVA al mes",
-  "of3_t": "PLAN DE SOCIO",
-  "of3_d": "Arranque intensivo = 2.125 € + IVA ○ Precio total por los 3 meses ○ * Alta del sistema (incluida) ○ – Diagnóstico (Informe + sesión 30 minutos) ○ – Visita al local (si fuera necesario) ○ – Consultoría estratégica ○ Atraer + Captar + Convertir ○ * Sesión estratégica (60 min + Plan de 3 acciones) al mes ○ * Ficha de Google optimizada ○ * Lead magnet ○ * Página de registro ○ * Web completa ○ * Sistema de reseñas ○ * Email marketing ○ * Calendario editorial ○ * Secuencias ○ * Campañas ○ Apago tus fuegos = 1.250 € + IVA ○ * Alta del sistema (aparte) ○ – Diagnóstico (Informe + sesión 30 minutos) ○ – Visita al local (si fuera necesario) ○ – Consultoría estratégica ○ Atraer + Captar ○ * Una red social a elegir para trabajar el contenido orgánico: YouTube, Instagram o LinkedIn ○ * Ficha de Google optimizada ○ * Lead magnet (renovado cada semestre) + formulario ○ * Informe mensual ○ * Mensajes de venta; el seguimiento lo hace tu equipo ○ * Informe + sesión de 30 min ○ En llamas = 2.490 € + IVA ○ * Alta del sistema (aparte) ○ – Diagnóstico (Informe + sesión 30 minutos) ○ – Visita al local (si fuera necesario) ○ – Consultoría estratégica ○ Atraer + Captar + Convertir ○ * Una red social a elegir para trabajar el contenido orgánico: YouTube, Instagram o LinkedIn ○ * Ficha de Google optimizada ○ * Email marketing: Calendario editorial mensual + Campañas ○ * Rodajes intensivos + Edición dinámica ○ * Lead magnet renovado cada semestre ○ * Automatización de tus mensajes de venta en redes sociales + WhatsApp Business ○ * Informe mensual ○ Hoguera = 4.990 € + IVA ○ * Alta del sistema (incluida) ○ – Diagnóstico (Informe + sesión 30 minutos) ○ – Visita al local (si fuera necesario) ○ – Consultoría estratégica ○ Atraer + Captar + Convertir + Fidelizar ○ * Una red social a elegir para trabajar el contenido orgánico: YouTube, Instagram o LinkedIn ○ * Ficha de Google optimizada ○ * Email marketing: Calendario editorial mensual + Campañas ○ * Rodajes intensivos + Edición dinámica ○ * Lead magnet renovado cada trimestre ○ * Automatización de tus mensajes de venta en redes sociales + WhatsApp Business ○ * Seguimiento automatizado de cada contacto ○ * Informe mensual ○ * Gestión de comentarios y mensajes privados (DM) ○ * Panel del embudo + sesión de 60 min",
+  "of3_t": "FOTOGRAFÍA Y VÍDEOS",
+  "of3_d": "Un carrusel de imágenes = 154 € + IVA ○ Edición de imagen básica = 40 € + IVA ○ Temperatura de color ○ Exposición ○ Contraste ○ Iluminación ○ Retoque digital para retrato = 320 € + IVA ○ Edición básica ○ Separación de frecuencias ○ Dodge and Burn ○ Color ○ Maquetación = 120 € + IVA ○ Visionboard y composición previa ○ Maquetación visual ○ Edición de vídeo (plan básico) = 80 € + IVA ○ Ensamblaje ○ Diseño sonoro ○ Edición de vídeo más elaborado = 650 € + IVA",
   "of3_p": "Desde [PRECIO] € + IVA al trimestre",
   "of_badge": "El más recomendado",
   "o_sub2": "Aquí no hay letra pequeña ni vendedores de enciclopedias.",
@@ -879,7 +879,7 @@
     +     '<div class="sec-head">'+k('o_h2','h2')+'</div>'
     +     '<div class="text measure" style="margin-bottom:28px">'+k('o_sub','p')+'</div>'
     +     '<div class="offer">'
-    +       [1,2,3].map(function(n){ var pl = n===1 ? priceList('of1_d') : (n===2 ? planList('of2_d') : planList('of3_d',null,null,true)); var rawKey = 'of'+n+'_d'; return '<div class="card'+(n===2?' featured':'')+'">'+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+(pl ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
+    +       [1,2,3].map(function(n){ var pl = n===3 ? (planList('of3_d','pl_iva','Precio Unitario (+ IVA 21 %)') || priceList('of3_d')) : priceList('of'+n+'_d'); var rawKey = 'of'+n+'_d'; return '<div class="card">'+k('of'+n+'_t','h3')+(pl ? pl+'<div class="pl-raw">'+k(rawKey,'div','card-desc')+'</div>' : k('of'+n+'_d','div','card-desc'))+(pl ? '' : k('of'+n+'_p','div','price'))+'<div class="card-foot">'+btn('of'+n+'_btn','of'+n+'_url','sm')+'</div></div>'; }).join('')
     +     '</div>'
     +     k('o_note','p','note')
     +   '</section>'
